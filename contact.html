@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Voltic Synergy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/logo-mark.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="index.html" class="logo">
+      <img src="assets/logo-mark.png" alt="Voltic Synergy" class="logo-mark">
+      <span class="logo-name">VOLTIC SYNERGY<span class="sub">énergie · sécurité · industrie</span></span>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">Accueil</a>
+      <a href="services.html">Services</a>
+      <a href="equipe.html">Notre équipe</a>
+      <a href="apropos.html">À propos</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+    <a href="contact.html" class="nav-cta">Demander un devis</a>
+    <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="index.html">Accueil</a> / Contact</div>
+    <div class="eyebrow">Contact</div>
+    <h1>Parlons de votre projet.</h1>
+    <p>Décrivez votre besoin — installation, maintenance, ou demande d'intervention urgente — nous revenons vers vous sous 24h ouvrées.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-panel">
+        <div class="eyebrow">Nos coordonnées</div>
+        <div class="contact-info-row">
+          <span class="ci-label">Téléphone</span>
+          <span class="ci-val">+237 6XX XXX XXX<br><span class="muted">Lun–Ven, 8h–18h</span></span>
+        </div>
+        <div class="contact-info-row">
+          <span class="ci-label">Astreinte</span>
+          <span class="ci-val">+237 6XX XXX XXX<br><span class="muted">Urgences techniques, 24/7</span></span>
+        </div>
+        <div class="contact-info-row">
+          <span class="ci-label">Email</span>
+          <span class="ci-val">contact@voltic-synergy.com</span>
+        </div>
+        <div class="contact-info-row">
+          <span class="ci-label">Adresse</span>
+          <span class="ci-val">Quartier / Rue à préciser<br>Douala, Cameroun</span>
+        </div>
+
+        <div style="margin-top:30px;">
+          <div class="eyebrow">Zones d'intervention</div>
+          <div class="zone-tags">
+            <span class="zone-tag">Douala</span>
+            <span class="zone-tag">Yaoundé</span>
+            <span class="zone-tag">Regional</span>
+            <span class="zone-tag">National </span>
+          </div>
+          <div>
+           <div style="margin-top:34px;">
+          <div class="map-box">
+            <span class="map-label">// Carte de localisation<br>à intégrer (Google Maps)</span>
+          </div>
+        </div>
+      </div> 
+          </div>
+
+      <div class="contact-panel">
+        <div class="eyebrow">Demande de devis</div>
+        <form class="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nom">Nom complet</label>
+              <input type="text" id="nom" name="nom" required>
+            </div>
+            <div class="form-group">
+              <label for="entreprise">Entreprise</label>
+              <input type="text" id="entreprise" name="entreprise">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+              <label for="tel">Téléphone</label>
+              <input type="tel" id="tel" name="tel">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="service">Service concerné</label>
+            <select id="service" name="service">
+              <option>Installation électrique</option>
+              <option>Énergies renouvelables / solaire</option>
+              <option>Sécurité électronique</option>
+              <option>Informatique industrielle</option>
+              <option>Maintenance / astreinte</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Votre message</label>
+            <textarea id="message" name="message" rows="5" required placeholder="Décrivez votre besoin, le type de site et le délai souhaité..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Envoyer la demande →</button>
+          <p class="form-note">Formulaire de démonstration — à connecter à votre messagerie ou CRM lors de la mise en ligne.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h5>Voltic Synergy</h5>
+        <p>Électricité, énergies renouvelables, sécurité électronique et informatique industrielle. Un seul interlocuteur pour vos systèmes critiques.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Navigation</h5>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="equipe.html">Notre équipe</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="services.html">Installation électrique</a></li>
+          <li><a href="services.html">Énergies renouvelables</a></li>
+          <li><a href="services.html">Sécurité électronique</a></li>
+          <li><a href="services.html">Informatique industrielle</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li>+237 6XX XXX XXX</li>
+          <li>contact@voltic-synergy.com</li>
+          <li>Douala, Cameroun</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Voltic Synergy. Tous droits réservés.</span>
+      <span>Nom, coordonnées et logo à personnaliser</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
