@@ -8,6 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/logo-mark.png" type="image/png">
 <link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 
@@ -79,7 +80,7 @@
 
       <div class="contact-panel">
         <div class="eyebrow">Demande de devis</div>
-        <form class="contact-form">
+        <form class="contact-form" id="devisForm">
           <div class="form-row">
             <div class="form-group">
               <label for="nom">Nom complet</label>
@@ -116,7 +117,7 @@
             <textarea id="message" name="message" rows="5" required placeholder="Décrivez votre besoin, le type de site et le délai souhaité..."></textarea>
           </div>
           <button type="submit" class="btn btn-primary">Envoyer la demande →</button>
-          <p class="form-note">Formulaire de démonstration — à connecter à votre messagerie ou CRM lors de la mise en ligne.</p>
+          <p class="form-note" id="formNote">Vos données sont transmises directement à notre équipe.</p>
         </form>
       </div>
     </div>
@@ -166,5 +167,48 @@
 </footer>
 
 <script src="script.js"></script>
+
+<script>
+  const SUPABASE_URL = "https://pejumgzgblpwnfpzeqoa.supabase.co";
+  const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBlanVtZ3pnYmxwd25mcHplcW9hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY5ODY2MDAsImV4cCI6MjEwMjU2MjYwMH0.M6Zz5qdnH-spdtI7q0TEhSVdjks4z2TFlBrEdvmem-4";
+  const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  const form = document.getElementById("devisForm");
+  const formNote = document.getElementById("formNote");
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = "Envoi en cours...";
+    submitBtn.disabled = true;
+
+    const { error } = await supabaseClient.from("devis").insert([
+      {
+        nom: document.getElementById("nom").value,
+        email: document.getElementById("email").value,
+        telephone: document.getElementById("tel").value,
+        service: document.getElementById("service").value,
+        message: document.getElementById("message").value,
+      },
+    ]);
+
+    if (error) {
+      formNote.textContent = "Une erreur est survenue, merci de réessayer ou de nous contacter par téléphone.";
+      formNote.style.color = "red";
+      console.error(error);
+      submitBtn.textContent = originalText;
+      submitBtn.disabled = false;
+    } else {
+      formNote.textContent = "Merci ! Votre demande a bien été envoyée. Nous vous recontactons sous 24h.";
+      formNote.style.color = "green";
+      form.reset();
+      submitBtn.textContent = originalText;
+      submitBtn.disabled = false;
+    }
+  });
+</script>
+
 </body>
 </html>
